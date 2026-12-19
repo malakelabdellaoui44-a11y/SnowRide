@@ -1,0 +1,42 @@
+# Domaine fictif "Val Boreal" (12 points, 10 remontees, 15 pistes)
+# Format : voir FichierDomaine.java
+DOMAINE;Val Boreal
+POINT;village;Village;1200;SANITAIRES,RESTAURANT,SECOURS
+POINT;prairie;Prairie;1250;SANITAIRES
+POINT;prairie_haut;Prairie Haut;1320;-
+POINT;combe;Bas Combe;1350;-
+POINT;hameau;Hameau du Haut-Vallon;1500;RESTAURANT
+POINT;granges;Les Granges;1650;RESTAURANT,SANITAIRES
+POINT;refuge;Refuge de la Verte;1750;SALLE_HORS_SAC
+POINT;lac;Lac Gele;1800;SANITAIRES
+POINT;plateau;Plateau Sud;1900;-
+POINT;col;Col du Loup;2100;SALLE_HORS_SAC,SANITAIRES
+POINT;crete;Crete Nord;2400;SECOURS
+POINT;aiguille;Aiguille;2650;RESTAURANT,SECOURS
+# Remontees : id;nom;depart;arrivee;type;duree_s;attente_s;etat
+REMONTEE;RM1;Telecabine du Village;village;granges;TELECABINE;480;120;OUVERT
+REMONTEE;RM2;Telesiege du Col;granges;col;TELESIEGE;420;90;OUVERT
+REMONTEE;RM3;Telepherique de l'Aiguille;col;aiguille;TELEPHERIQUE;360;300;OUVERT
+REMONTEE;RM4;Telesiege de la Crete;col;crete;TELESIEGE;300;60;OUVERT
+REMONTEE;RM5;Teleski du Lac;lac;plateau;TELESKI;200;30;OUVERT
+REMONTEE;RM6;Teleski de la Prairie;prairie;prairie_haut;TELESKI;150;20;OUVERT
+REMONTEE;RM7;Telesiege du Haut-Vallon;hameau;refuge;TELESIEGE;240;60;OUVERT
+REMONTEE;RM8;Telesiege de la Combe;combe;granges;TELESIEGE;300;60;OUVERT
+REMONTEE;RM9;Teleski du Plateau;plateau;col;TELESKI;260;30;OUVERT
+REMONTEE;RM10;Tapis du Village;village;prairie;TAPIS;90;10;OUVERT
+# Pistes : id;nom;depart;arrivee;niveau;longueur_m;duree_s;etat
+PISTE;PS1;Les Granges;granges;village;ROUGE;3200;520;OUVERT
+PISTE;PS2;Combe Facile;granges;combe;VERTE;1800;420;OUVERT
+PISTE;PS3;La Combe;combe;village;BLEUE;1500;300;OUVERT
+PISTE;PS4;Col du Loup;col;granges;BLEUE;2800;480;OUVERT
+PISTE;PS5;Le Mur;col;granges;NOIRE;2400;330;OUVERT
+PISTE;PS6;L'Aiguille;aiguille;col;NOIRE;2000;300;OUVERT
+PISTE;PS7;Grand Sud;aiguille;plateau;ROUGE;3000;420;OUVERT
+PISTE;PS8;Plateau Express;plateau;lac;BLEUE;1200;200;OUVERT
+PISTE;PS9;Lac Gele;lac;refuge;VERTE;900;240;OUVERT
+PISTE;PS10;Verte du Refuge;refuge;hameau;ROUGE;1600;270;OUVERT
+PISTE;PS11;Haut-Vallon;hameau;combe;BLEUE;1400;240;OUVERT
+PISTE;PS12;Crete;crete;col;ROUGE;1800;260;OUVERT
+PISTE;PS13;Face Nord;crete;plateau;NOIRE;2600;380;FERME
+PISTE;PS14;Prairie Haute;prairie_haut;prairie;VERTE;600;150;OUVERT
+PISTE;PS15;Debutants;prairie;village;VERTE;400;100;OUVERT

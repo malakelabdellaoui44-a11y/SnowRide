@@ -1,0 +1,14 @@
+# Domaine fictif en 3 composantes connexes : secteur Nord (fortement connexe),
+# secteur Sud (une seule remontee, a sens unique : aucun retour) et un point isole.
+DOMAINE;Deconnecte
+POINT;n1;Nord Bas;1300;-
+POINT;n2;Nord Haut;1700;-
+POINT;s1;Sud Haut;2000;-
+POINT;s2;Sud Mi;1800;-
+POINT;s3;Sud Bas;1600;-
+POINT;iso;Chalet isole;1500;RESTAURANT
+REMONTEE;N_R1;Nord Telesiege;n1;n2;TELESIEGE;300;60;OUVERT
+PISTE;N_P1;Nord Descente;n2;n1;BLEUE;1500;250;OUVERT
+PISTE;S_P1;Sud Haut-Mi;s1;s2;ROUGE;1200;200;OUVERT
+PISTE;S_P2;Sud Mi-Bas;s2;s3;ROUGE;1200;200;OUVERT
+REMONTEE;S_R1;Sud Teleski ferme;s3;s1;TELESKI;300;30;FERME

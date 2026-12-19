@@ -1,0 +1,13 @@
+# Mini domaine pour verification a la main (BFS != Dijkstra entre a et d ; duree != distance)
+DOMAINE;Mini
+POINT;a;Sommet A;2000;-
+POINT;b;B;1900;-
+POINT;c;C;1800;-
+POINT;d;D;1500;-
+POINT;e;E;1400;-
+PISTE;P1;Directe noire;a;d;NOIRE;800;600;OUVERT
+PISTE;P2;Verte AB;a;b;VERTE;300;100;OUVERT
+PISTE;P3;Bleue BC;b;c;BLEUE;300;100;OUVERT
+PISTE;P4;Bleue CD;c;d;BLEUE;300;100;OUVERT
+PISTE;P5;Rouge DE;d;e;ROUGE;300;80;OUVERT
+REMONTEE;R1;Retour;e;a;TELESIEGE;300;60;OUVERT
