@@ -1,0 +1,94 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=32819 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+
+--- 1. Borne 1 : pistes et remontées actuellement disponibles ---
+  PS1   Les Granges                  Les Granges              -> Village                  piste rouge, 3200 m        [8 min 40 s] OUVERT
+  PS2   Combe Facile                 Les Granges              -> Bas Combe                piste verte, 1800 m        [7 min 00 s] OUVERT
+  PS3   La Combe                     Bas Combe                -> Village                  piste bleue, 1500 m        [5 min 00 s] OUVERT
+  PS4   Col du Loup                  Col du Loup              -> Les Granges              piste bleue, 2800 m        [8 min 00 s] OUVERT
+  PS5   Le Mur                       Col du Loup              -> Les Granges              piste noire, 2400 m        [5 min 30 s] OUVERT
+  PS6   L'Aiguille                   Aiguille                 -> Col du Loup              piste noire, 2000 m        [5 min 00 s] OUVERT
+  PS7   Grand Sud                    Aiguille                 -> Plateau Sud              piste rouge, 3000 m        [7 min 00 s] OUVERT
+  PS8   Plateau Express              Plateau Sud              -> Lac Gele                 piste bleue, 1200 m        [3 min 20 s] OUVERT
+  PS9   Lac Gele                     Lac Gele                 -> Refuge de la Verte       piste verte, 900 m         [4 min 00 s] OUVERT
+  PS10  Verte du Refuge              Refuge de la Verte       -> Hameau du Haut-Vallon    piste rouge, 1600 m        [4 min 30 s] OUVERT
+  PS11  Haut-Vallon                  Hameau du Haut-Vallon    -> Bas Combe                piste bleue, 1400 m        [4 min 00 s] OUVERT
+  PS12  Crete                        Crete Nord               -> Col du Loup              piste rouge, 1800 m        [4 min 20 s] OUVERT
+  PS14  Prairie Haute                Prairie Haut             -> Prairie                  piste verte, 600 m         [2 min 30 s] OUVERT
+  PS15  Debutants                    Prairie                  -> Village                  piste verte, 400 m         [1 min 40 s] OUVERT
+  RM1   Telecabine du Village        Village                  -> Les Granges              telecabine, attente 2 min 00 s [8 min 00 s] OUVERT
+  RM2   Telesiege du Col             Les Granges              -> Col du Loup              telesiege, attente 1 min 30 s [7 min 00 s] OUVERT
+  RM3   Telepherique de l'Aiguille   Col du Loup              -> Aiguille                 telepherique, attente 5 min 00 s [6 min 00 s] OUVERT
+  RM4   Telesiege de la Crete        Col du Loup              -> Crete Nord               telesiege, attente 1 min 00 s [5 min 00 s] OUVERT
+  RM5   Teleski du Lac               Lac Gele                 -> Plateau Sud              teleski, attente 0 min 30 s [3 min 20 s] OUVERT
+  RM6   Teleski de la Prairie        Prairie                  -> Prairie Haut             teleski, attente 0 min 20 s [2 min 30 s] OUVERT
+  RM7   Telesiege du Haut-Vallon     Hameau du Haut-Vallon    -> Refuge de la Verte       telesiege, attente 1 min 00 s [4 min 00 s] OUVERT
+  RM8   Telesiege de la Combe        Bas Combe                -> Les Granges              telesiege, attente 1 min 00 s [5 min 00 s] OUVERT
+  RM9   Teleski du Plateau           Plateau Sud              -> Col du Loup              teleski, attente 0 min 30 s [4 min 20 s] OUVERT
+  RM10  Tapis du Village             Village                  -> Prairie                  tapis, attente 0 min 10 s  [1 min 30 s] OUVERT
+
+--- 2. Borne 1 : itinéraire Village -> Aiguille (le plus rapide) ---
+Départ : Village
+   1. remontée Telecabine du Village (telecabine, attente 2 min 00 s) -> Les Granges  [10 min 00 s]
+   2. remontée Telesiege du Col (telesiege, attente 1 min 30 s) -> Col du Loup  [8 min 30 s]
+   3. remontée Telepherique de l'Aiguille (telepherique, attente 5 min 00 s) -> Aiguille  [11 min 00 s]
+Arrivée : Aiguille
+Durée totale : 29 min 30 s | distance skiée : 0 m | 0 descente(s), 3 remontée(s)
+
+--- 3. Borne 2 : retour Aiguille -> Village, niveau maximal ROUGE ---
+Départ : Aiguille
+   1. piste Grand Sud (rouge, 3000 m) -> Plateau Sud  [7 min 00 s]
+   2. piste Plateau Express (bleue, 1200 m) -> Lac Gele  [3 min 20 s]
+   3. piste Lac Gele (verte, 900 m) -> Refuge de la Verte  [4 min 00 s]
+   4. piste Verte du Refuge (rouge, 1600 m) -> Hameau du Haut-Vallon  [4 min 30 s]
+   5. piste Haut-Vallon (bleue, 1400 m) -> Bas Combe  [4 min 00 s]
+   6. piste La Combe (bleue, 1500 m) -> Village  [5 min 00 s]
+Arrivée : Village
+Durée totale : 27 min 50 s | distance skiée : 9600 m | 6 descente(s), 0 remontée(s)
+
+--- 4. Borne 2 : retour Aiguille -> Village, niveau maximal BLEUE (aucune solution) ---
+Aucun itinéraire possible.
+
+--- 5. Borne 1 : parcours de 3 descentes minimum avec retour au village (niveau max BLEUE) ---
+Départ : Village
+   1. remontée Telecabine du Village (telecabine, attente 2 min 00 s) -> Les Granges  [10 min 00 s]
+   2. piste Combe Facile (verte, 1800 m) -> Bas Combe  [7 min 00 s]
+   3. piste La Combe (bleue, 1500 m) -> Village  [5 min 00 s]
+   4. remontée Tapis du Village (tapis, attente 0 min 10 s) -> Prairie  [1 min 40 s]
+   5. piste Debutants (verte, 400 m) -> Village  [1 min 40 s]
+Arrivée : Village
+Durée totale : 25 min 20 s | distance skiée : 3700 m | 3 descente(s), 2 remontée(s)
+(28 noeuds explorés, exhaustif : true)
+
+--- 6. Une borne tente de fermer une piste (refusé) ---
+Erreur : Action réservée aux gestionnaires : Borne 1 (usager)
+
+--- 7. Marc étudie la fermeture du Télésiège du Col (RM2), depuis le village ---
+Fermeture de Telesiege du Col (référence : Village)
+  Points devenus inaccessibles (7) : [Col du Loup, Aiguille, Crete Nord, Plateau Sud, Lac Gele, Refuge de la Verte, Hameau du Haut-Vallon]
+  Points sans retour possible (0) : []
+  Composantes fortement connexes : 1 -> 3
+
+--- 8. Marc ferme RM2 : toutes les bornes sont prévenues ---
+  >> [Information en temps réel] Marc (pisteur) : Telesiege du Col passe de OUVERT à FERME
+
+--- 9. Borne 1 : le même itinéraire Village -> Aiguille ---
+Aucun itinéraire possible avec l'état actuel du domaine.
+
+--- 10. Marc : rapport de connexité après la fermeture ---
+Faiblement connexe : oui (1 composante(s))
+   - [Village, Les Granges, Prairie, Bas Combe, Col du Loup, Prairie Haut, Hameau du Haut-Vallon, Aiguille, Crete Nord, Plateau Sud, Refuge de la Verte, Lac Gele]
+Fortement connexe : non (3 composante(s) fortement connexe(s))
+   - [Village, Les Granges, Prairie, Bas Combe, Prairie Haut]
+   - [Hameau du Haut-Vallon, Refuge de la Verte]
+   - [Lac Gele, Plateau Sud, Col du Loup, Aiguille, Crete Nord]
+
+--- 11. Marc rouvre RM2 puis ouvre la Face Nord (PS13) ---
+  >> [Information en temps réel] Marc (pisteur) : Telesiege du Col passe de FERME à OUVERT
+  >> [Information en temps réel] Marc (pisteur) : Face Nord passe de FERME à OUVERT
+Départ : Crete Nord
+   1. piste Face Nord (noire, 2600 m) -> Plateau Sud  [6 min 20 s]
+   2. piste Plateau Express (bleue, 1200 m) -> Lac Gele  [3 min 20 s]
+Arrivée : Lac Gele
+Durée totale : 9 min 40 s | distance skiée : 3800 m | 2 descente(s), 0 remontée(s)
+(consulté par Borne 2 (usager))
