@@ -1,35 +1,32 @@
-# Interface graphique SnowRide — architecture et technologies
+# Architecture de l’interface
 
-Technologies : **Java 11+, Swing, Java2D**, aucune bibliothèque externe, aucune image ni son fourni : tout le décor
-(relief, sapins, chalets, flocons) et les sons sont **générés par le programme** (ressources 100 % originales).
-Le moteur métier (`model`, `algo`, `io`, `controller`) et le mode console sont inchangés dans leur comportement.
+La classe `snowride.MainGraphique` ouvre l’application Swing. La carte est dessinée avec Java2D. La console démarre avec `snowride.Main`.
 
-## MVC
-- **Modèle** : `snowride.model`, `snowride.algo` (inchangés).
-- **Contrôleur** : `ControleurDomaine` (partagé console + graphique), avec 5 méthodes `tracer…` qui exécutent les vrais algorithmes en mode « trace ».
-- **Vues** : `snowride.view` (console) et `snowride.gui.*` (graphique). Observateur : une fermeture de voie notifie toutes les vues.
+## De la carte au graphe
 
-## Paquetages ajoutés
-| Paquetage | Rôle | Classes principales |
-|---|---|---|
-| `algo.trace` | Enregistre l'exécution réelle d'un algorithme | `Trace` (enregistreur), `EtapeAlgo` (instantané immuable) |
-| `gui.moteur` | Logique de la scène, **sans Swing** | `Disposition` (positions des sommets), `Terrain` (relief), `CourbeVoie`, `Monde`, `Camera`, `Environnement` (heure, météo), `Voyage` (skieur et incidents), `SkieursAmbiants` |
-| `gui.rendu` | Dessin Java2D | `RenduTerrain`, `RenduStation` (vue isométrique), `RenduGraphe` (vue graphe), `RenduCiel`, `Particules`, `Sprites`, `Palette`, `EtatVue` |
-| `gui.vue` | Écrans Swing | `FenetrePrincipale`, `ScenePanel`, `EcranMenu`, `BarreHaute`, `PanneauSkieur`, `PanneauGestionnaire`, `PanneauPedago`, `FenetreConsole`, `ScenarioAuto`, composants (`Bouton`, `Selecteur`, `Curseur`, `Interrupteur`, `Verre`) |
+La console et la carte partagent un `ControleurDomaine`. Quand une voie ferme, le contrôleur prévient les vues qui l’observent. Les calculs d’itinéraires restent dans `snowride.algo`.
 
-Points d'entrée : `snowride.MainGraphique` (graphique) et `snowride.Main` (console, inchangé).
+Le mode pédagogique utilise les étapes enregistrées dans `Trace`. Chaque objet `EtapeAlgo` conserve l’état du calcul à un instant donné. On peut ainsi revenir sur une étape sans relancer l’algorithme. Le test G05 compare le dernier chemin affiché avec celui du calcul d’itinéraire.
 
-## Concepts clés
-- **Trace d'exécution authentique.** Chaque algorithme a une surcharge instrumentée (`Dijkstra.executer(…, Trace)`, `Exploration`, `Connexite`, `AnalyseFermeture`, `ParcoursGlisse`) qui appelle `trace.etape(titre, explication, ligne)` aux moments clés. L'écran ne fait que **rejouer** ces instantanés : sommet courant, ensembles traités/découverts, étiquettes (distances), prédécesseurs, file, chemin. Les versions d'origine (sans trace) sont conservées et testées équivalentes (tests T01–T06, G05).
-- **Disposition automatique** (`Disposition`) : algorithme de forces (Fruchterman-Reingold) + force d'altitude + distance minimale, déterministe (graine = nom du domaine). Fonctionne pour n'importe quel fichier de domaine ; aucune coordonnée n'est dans les fichiers.
-- **Relief** (`Terrain`) : altitudes des sommets interpolées (pondération inverse des distances) + bruit fractal ; les gares et pistes sont « creusées » dans le terrain. `RenduTerrain` pré-calcule une image (ombres portées par lancer de rayon, ombrage, forêts, chalets) mise en cache en 3 niveaux de détail.
-- **Projection isométrique** (`Projection`) : (u, v, z) → écran, avec inverse pour le clic et le survol.
-- **Skieur** (`Voyage`) : machine à états. Piste fermée sous le skieur → il finit la descente puis recalcule ; remontée en panne → évacuation à la gare de départ ; aucune alternative → « bloqué ».
-- **Impact d'une fermeture** : `AnalyseFermeture` (Desc/Asc + composantes fortement connexes avant/après) ; l'interface y ajoute le recalcul réel de tous les plus courts chemins entre points avec/sans la voie (état restauré ensuite).
-- **Fluidité** : timer 14 ms, ciel et voile mis en cache, pyramide de niveaux de zoom ; mesuré à ~22 ms par image 1600×900 en rendu purement logiciel.
+## Construction de la station
 
-## Ajouter un domaine
-Déposer un fichier au même format que `data/domaine_alpin.txt` dans `data/` (ou « Charger un domaine… »). Positions, relief, décor et rendu sont calculés tout seuls (test G04).
+Les fichiers de domaine décrivent les sommets et les voies. Pour charger une autre station, reprendre le format de `data/domaine_alpin.txt` et choisir « Charger un domaine… » dans le menu.
 
-## Correspondance avec la demande
-Menu animé (logo, boutons à survol, réglages, quitter, accès console) · mode skieur (clic départ/arrivée, niveau, types de remontées, objectifs, itinéraire lumineux progressif, skieur animé, pause/vitesse/recommencer, parcours de glisse) · mode gestionnaire (tableau de bord, simulation avant confirmation, zones inaccessibles/sans retour, connexité, enregistrement) · mode pédagogique (vue station ↔ graphe, 5 algorithmes pas à pas, pseudo-code surligné, file, table des sommets, complexité, avant/arrière/vitesse) · incidents en direct · extras : jour/nuit, météo, mini-carte, sons coupables, plein écran, infobulles, démo automatique.
+1. `Disposition` place les sommets en tenant compte des liaisons et de l’altitude. Le nom du domaine sert de graine pour retrouver la même disposition au prochain chargement.
+2. `Terrain` interpole les altitudes entre les sommets. `RenduTerrain` prépare les images du relief à plusieurs niveaux de détail.
+3. `Projection` convertit les coordonnées de la station en positions à l’écran. La conversion inverse permet de sélectionner un point à la souris.
+
+## Incidents en cours de trajet
+
+La classe `Voyage` gère les déplacements du skieur. Si une piste ferme pendant la descente, le skieur la termine avant de recalculer son trajet. Si une remontée tombe en panne, il revient à sa gare de départ. Le skieur reste bloqué si aucun itinéraire ne permet de rejoindre sa destination.
+
+Dans le mode gestionnaire, `AnalyseFermeture` compare l’accessibilité des points et les composantes fortement connexes avant et après la fermeture simulée.
+
+## Repères dans le code
+
+| Paquetage | Contenu |
+|---|---|
+| `algo.trace` | Étapes du calcul et données affichées en mode pédagogique |
+| `gui.moteur` | Relief, caméra, météo et déplacements |
+| `gui.rendu` | Dessin de la station, du graphe et des skieurs |
+| `gui.vue` | Fenêtres Swing, panneaux, commandes et sons |
