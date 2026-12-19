@@ -1,22 +1,33 @@
-# SnowRide - gestion d'un domaine skiable (Java, théorie des graphes)
- 
-![Itinéraire sur la carte de la station](captures/2_skieur_trace.png)
+# SnowRide
 
-Sous Linux et macOS, rendre les scripts exécutables avec `chmod +x *.sh` avant le premier lancement.
+SnowRide permet de calculer un trajet dans une station de ski et de voir ce qui change quand une piste ou une remontée ferme. La carte et le graphe représentent le même domaine. Chaque arc correspond à une voie, avec un sens de circulation et une durée.
 
-**Application graphique : `./run-gui.sh` (ou `lancer-snowride.bat` sous Windows, voir `GUIDE_WINDOWS.md`)**
+![Trajet du skieur sur la carte de la station](captures/2_skieur_trace.png)
 
-Compilation : `./build.sh` (Java 11+)  |  Menu console : `./run.sh`  |  Démo multi-utilisateurs : `./run.sh --demo`  |  Tests : `./tests.sh`
+## Lancer le projet
 
-- `src/snowride/model` : modèle métier (Domaine, Point, Piste, Remontee...)
-- `src/snowride/algo` : algorithmes (BFS, connexité, forte connexité, Dijkstra multicritère, parcours de glisse, analyse de fermeture)
-- `src/snowride/io` : lecture/écriture des fichiers de domaines
-- `src/snowride/controller` : contrôleur MVC, droits par rôle, observateurs
-- `src/snowride/view` : vue console et scénario de démonstration
-- `src/snowride/tests` : plan de tests exécutable
-- `data/` : domaines (alpin, mini, déconnecté) et fichiers invalides pour les tests
-- `resultats/` : résultats de tests et sortie de la démo | `docs/` : javadoc
-- `src/snowride/MainGraphique.java` : **point d'entrée graphique** | `src/snowride/gui/` : moteur de scène, rendu Java2D, écrans Swing
-- `src/snowride/algo/trace/` : traces d'exécution des algorithmes (animations authentiques)
-- `captures/` : captures d'écran réelles | `docs/guides/` : architecture de l'interface, scénario de soutenance
-- `.idea/` : projet IntelliJ prêt à l'emploi (configuration « SnowRide graphique ») | `snowride.jar` : exécutable
+Utiliser un JDK 11 ou plus récent et garder le dossier `data/` à côté de `snowride.jar`.
+
+- **Windows** — Double-cliquer sur `lancer-snowride.bat`. En cas de problème, consulter le [guide Windows](GUIDE_WINDOWS.md).
+- **IntelliJ IDEA** — Ouvrir la racine du projet et lancer la configuration « SnowRide graphique » ou la classe `snowride.MainGraphique`.
+- **Linux et macOS** — Depuis la racine du projet, exécuter les commandes suivantes.
+
+```sh
+chmod +x *.sh
+./build.sh
+./run-gui.sh
+```
+
+## Essayer un trajet
+
+Dans le mode skieur, sélectionner Village puis Aiguille et cliquer sur « Calculer ». Pour suivre le calcul de Dijkstra, reprendre le même trajet dans le mode pédagogique et passer à la vue « Graphe ».
+
+Le mode gestionnaire permet de simuler la fermeture d’une voie et de repérer les points devenus inaccessibles avant de confirmer la modification.
+
+[Scénarios de démonstration](docs/guides/SCENARIO_SOUTENANCE.md) · [Architecture de l’interface](docs/guides/GUIDE_INTERFACE_GRAPHIQUE.md)
+
+## Console et tests
+
+Après compilation avec `./build.sh`, lancer `./run.sh` pour ouvrir le menu console ou `./run.sh --demo` pour suivre la démonstration multi-utilisateurs.
+
+Le script `./tests.sh` exécute les tests et écrit le [rapport](resultats/resultats_tests.md). Les fichiers de `data/invalides/` servent à tester les erreurs de lecture.
